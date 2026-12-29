@@ -71,7 +71,7 @@ header{background:#f1e6ef}
 <header><button type="button" id="foto" aria-label="Escolher a logo"><img src="icon-192.png" alt="Logo Dani Designer"></button><input type="file" id="logo" accept="image/*" hidden><div><h1 id="nome" title="Toque para mudar o nome">Dani Designer</h1><p id="resumo"></p></div></header>
 <main id="v"></main>
 <footer id="rodape"><button id="exportar">Exportar backup</button><button id="importar">Restaurar backup</button><input type="file" id="arq" accept=".json" hidden></footer>
-<nav><button data-aba="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agenda</button><button data-aba="cl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6M17 14c2.5.5 4 2.5 4 6"/></svg>Clientes</button><button data-aba="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Backup</button></nav>
+<nav><button data-aba="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agenda</button><button data-aba="co"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Concluídos</button><button data-aba="cl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6M17 14c2.5.5 4 2.5 4 6"/></svg>Clientes</button><button data-aba="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Backup</button></nav>
 <details id="novo"><summary aria-label="Adicionar">+</summary><div><button type="button" id="nAg">Novo agendamento</button><button type="button" id="nCl">Nova cliente</button></div></details>
 <script>
 const CHAVE='salaoAgenda',$=s=>document.querySelector(s);
@@ -101,7 +101,7 @@ const ligar=t=>{const n=String(t||'').replace(/\D/g,'');return n?`<a href="tel:$
 const bt=(t,a,id,c='')=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
 const vazio=t=>`<p style="text-align:center;color:var(--m);margin-top:40px">✂️<br>${t}</p>`;
 function cartao(a,hist){
- return `<div class="card${a.ok&&!hist?' ok':''}"><b>${hist?data(a.d)+' · ':''}${esc(a.h)}${hist?'':' · '+esc(cliente(a.c).n)}</b><small>${esc([a.s,a.pr,a.du&&a.du+' min',reais(a.vl)].filter(Boolean).join(', '))}${a.ok?' · realizado':''}</small>${pago(a.pg||cliente(a.c).pg)}${a.ev?`<div class="obs">${esc(a.ev)}</div>`:''}<div class="acoes">${bt(a.ok?'Reabrir':'Concluir','ok',a.id)}${bt('Editar / anotar','editar',a.id)}${bt('Excluir','excluir',a.id)}${a.ok?'':whats(a)}${hist?'':bt('Histórico','hist',a.c)+ligar(cliente(a.c).t)}</div></div>`;
+ return `<div class="card"><b>${hist?data(a.d)+' · ':''}${esc(a.h)}${hist?'':' · '+esc(cliente(a.c).n)}</b><small>${esc([a.s,a.pr,a.du&&a.du+' min',reais(a.vl)].filter(Boolean).join(', '))}${a.ok?' · realizado':''}</small>${pago(a.pg||cliente(a.c).pg)}${a.ev?`<div class="obs">${esc(a.ev)}</div>`:''}<div class="acoes">${bt(a.ok?'Reabrir':'Concluir','ok',a.id)}${bt('Editar / anotar','editar',a.id)}${bt('Excluir','excluir',a.id)}${a.ok?'':whats(a)}${hist?'':bt('Histórico','hist',a.c)+ligar(cliente(a.c).t)}</div></div>`;
 }
 const detalhes=c=>`${pago(c.pg)}${c.tp?`<div class="obs">${esc(c.tp)}</div>`:''}${c.lt||c.ld?`<small>🔔 ${c.ld?data(c.ld)+' · ':''}${esc(c.lt||'Lembrete')}</small>`:''}`;
 function whats(a){
@@ -119,7 +119,7 @@ const min=h=>+h.slice(0,2)*60+ +h.slice(3,5);
 const profs=()=>[...new Set(db.ag.map(a=>a.pr).filter(Boolean))].sort();
 const reais=v=>v?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
 function mostrar(h,form){
- $('#v').innerHTML=h;$('#novo').hidden=!!form||aba==='bk';$('#rodape').hidden=!!form||aba!=='bk';
+ $('#v').innerHTML=h;$('#novo').hidden=!!form||aba==='bk'||aba==='co';$('#rodape').hidden=!!form||aba!=='bk';
  if(String(db.foto||'').startsWith('data:image/'))$('#foto').innerHTML=`<img src="${esc(db.foto)}" alt="Logo">`;
  $('#nome').textContent=db.nome||'Dani Designer';
  const n=db.ag.filter(a=>a.d===hoje()&&!a.ok).length;
@@ -137,11 +137,12 @@ function ver(){
   h=[...db.cl].sort((a,b)=>a.n.localeCompare(b.n,'pt-BR')).map(c=>`<div class="card"><b>${esc(c.n)}</b><small>${esc(c.t)}</small>${detalhes(c)}<div class="acoes">${bt('Histórico','hist',c.id)}${bt('Agendar','agendar',c.id)}${bt('Editar','edCl',c.id)}${ligar(c.t)}</div></div>`).join('')||vazio('Nenhuma cliente ainda. Toque em + para cadastrar.');
  }else{
   let dia='';
-  [...db.ag].filter(a=>!prof||a.pr===prof).sort(ordem).forEach(a=>{if(a.d!==dia){dia=a.d;h+=`<h2>${data(dia,{weekday:'long',day:'2-digit',month:'long'})}</h2>`}h+=cartao(a)});
+  const feitos=aba==='co';
+  db.ag.filter(a=>!!a.ok===feitos&&(!prof||a.pr===prof)).sort((a,b)=>feitos?ordem(b,a):ordem(a,b)).forEach(a=>{if(a.d!==dia){dia=a.d;h+=`<h2>${data(dia,{weekday:'long',day:'2-digit',month:'long'})}</h2>`}h+=cartao(a)});
   const lem=db.cl.filter(c=>c.ld&&c.ld<=hoje()).map(c=>`<div class="card"><b>🔔 ${esc(c.n)}</b><small>${data(c.ld)} · ${esc(c.lt||'Lembrete')}</small><div class="acoes">${bt('Feito','feito',c.id)}${bt('Agendar','agendar',c.id)}${ligar(c.t)}</div></div>`).join('');
-  if(lem)h='<h2>Lembretes</h2>'+lem+h;
+  if(lem&&!feitos)h='<h2>Lembretes</h2>'+lem+h;
   if(profs().length)h=`<label>Profissional<select id="fp"><option value="">Todos</option>${profs().map(p=>`<option${p===prof?' selected':''}>${esc(p)}</option>`).join('')}</select></label>`+h;
-  h=h||vazio('Sua agenda está livre.<br>Toque em + para agendar.');
+  h=h||vazio(feitos?'Nenhum atendimento concluído ainda.':'Sua agenda está livre.<br>Toque em + para agendar.');
  }
  mostrar(h);
 }
