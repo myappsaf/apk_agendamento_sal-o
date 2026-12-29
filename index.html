@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Agenda do Salão</title>
+<title>Agenda | Dani Designer</title>
 <style>
 :root{--bg:#fff6f9;--c:#fff;--f:#4a2b3a;--m:#8d6677;--a:#b83d6e;--s:#fce4ec;--l:#f3cbd9;--g:#dff3e3;--gf:#2f6b45}
 *{box-sizing:border-box}
@@ -68,7 +68,7 @@ header{background:#f1e6ef}
 </style>
 </head>
 <body>
-<header><button type="button" id="foto" aria-label="Escolher a logo"><img src="icon-192.png" alt="Logo do salão"></button><input type="file" id="logo" accept="image/*" hidden><div><h1 id="nome" title="Toque para mudar o nome">Meu Salão</h1><p id="resumo"></p></div></header>
+<header><button type="button" id="foto" aria-label="Escolher a logo"><img src="icon-192.png" alt="Logo Dani Designer"></button><input type="file" id="logo" accept="image/*" hidden><div><h1 id="nome" title="Toque para mudar o nome">Dani Designer</h1><p id="resumo"></p></div></header>
 <main id="v"></main>
 <footer id="rodape"><button id="exportar">Exportar backup</button><button id="importar">Restaurar backup</button><input type="file" id="arq" accept=".json" hidden></footer>
 <nav><button data-aba="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agenda</button><button data-aba="cl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6M17 14c2.5.5 4 2.5 4 6"/></svg>Clientes</button><button data-aba="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Backup</button></nav>
@@ -107,21 +107,21 @@ const detalhes=c=>`${pago(c.pg)}${c.tp?`<div class="obs">${esc(c.tp)}</div>`:''}
 function whats(a){
  const c=cliente(a.c);let n=String(c.t||'').replace(/\D/g,'');if(!n)return '';
  if(n.length<=11)n='55'+n;
- const m=`Olá, ${c.n}! Lembrete do seu horário de ${a.s} no ${db.nome||'salão'} em ${data(a.d)} às ${a.h}${a.pr?' com '+a.pr:''}. Podemos confirmar?`;
+ const m=`Olá, ${c.n}! Lembrete do seu horário de ${a.s} no ${db.nome||'Dani Designer'} em ${data(a.d)} às ${a.h}${a.pr?' com '+a.pr:''}. Podemos confirmar?`;
  return `<a href="https://wa.me/${n}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Lembrar no WhatsApp</a>`;
 }
 const PAG=['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Pacote'];
 const opcoes=(v,v0)=>`<option value="">${v0}</option>`+PAG.map(p=>`<option${p===v?' selected':''}>${p}</option>`).join('');
 const pago=p=>p?`<small>💳 ${esc(p)}</small>`:'';
 let atual=null,prof='';
-const SERV={'Corte':45,'Escova':45,'Coloração':120,'Luzes / mechas':180,'Hidratação':60,'Progressiva':150,'Manicure':40,'Pedicure':40,'Design de sobrancelhas':30,'Depilação':45,'Maquiagem':60,'Penteado':60};
+const SERV={'Progressiva':150,'Selagem':120,'Botox':90,'Hidratação':60,'Reconstrução':60,'Luzes':180,'Escova':45,'Corte de cabelo':45,'Unhas (mão)':40,'Unhas (pé)':40,'Unhas (pé e mão)':80};
 const min=h=>+h.slice(0,2)*60+ +h.slice(3,5);
 const profs=()=>[...new Set(db.ag.map(a=>a.pr).filter(Boolean))].sort();
 const reais=v=>v?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
 function mostrar(h,form){
  $('#v').innerHTML=h;$('#novo').hidden=!!form||aba==='bk';$('#rodape').hidden=!!form||aba!=='bk';
  if(String(db.foto||'').startsWith('data:image/'))$('#foto').innerHTML=`<img src="${esc(db.foto)}" alt="Logo">`;
- $('#nome').textContent=db.nome||'Meu Salão';
+ $('#nome').textContent=db.nome||'Dani Designer';
  const n=db.ag.filter(a=>a.d===hoje()&&!a.ok).length;
  $('#resumo').textContent=n?`${n} atendimento(s) pendente(s) hoje`:'Nenhum atendimento pendente hoje';
  document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===aba));
