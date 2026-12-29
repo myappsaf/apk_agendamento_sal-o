@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f1e6ef">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Agenda do Salão</title>
+<style>
+:root{--bg:#fff6f9;--c:#fff;--f:#4a2b3a;--m:#8d6677;--a:#b83d6e;--s:#fce4ec;--l:#f3cbd9;--g:#dff3e3;--gf:#2f6b45}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--f);font:16px/1.45 system-ui,sans-serif;padding-bottom:110px}
+header{text-align:center;padding:calc(24px + env(safe-area-inset-top)) 16px 20px;background:linear-gradient(160deg,#fbdde8,#dff3e3);border-radius:0 0 32px 32px}
+h1{margin:0;font:600 1.6rem Georgia,serif}
+header p{margin:4px 0 0;color:var(--m)}
+main{padding:8px 16px}
+h2{font:italic 1rem Georgia,serif;color:var(--a);margin:20px 4px 8px}
+.card{background:var(--c);border-radius:22px;padding:16px;margin-bottom:10px;box-shadow:0 3px 14px #b83d6e14;overflow-wrap:anywhere}
+.ok{opacity:.55}
+.card b{display:block}
+.card small{color:var(--m);display:block}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.acoes a{font:inherit;cursor:pointer;border:0;border-radius:99px;min-height:44px;padding:8px 16px;background:var(--s);color:var(--f);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.p{background:var(--a);color:#fff;font-weight:600}
+label{display:block;margin-bottom:12px;font-weight:600}
+input,select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 14px;font:inherit;color:inherit;background:#fff;border:1px solid var(--l);border-radius:14px}
+#novo{position:fixed;right:max(18px,calc(50vw - 302px));bottom:calc(22px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:32px;box-shadow:0 6px 18px #b83d6e55}
+footer{text-align:center;padding:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+body{padding-bottom:170px}
+.card{border-left:5px solid #a9dbb6}
+h2{color:var(--gf)}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--l)}
+nav button{flex:1}
+nav .on{background:var(--g);color:var(--gf);font-weight:700}
+#novo{bottom:calc(78px + env(safe-area-inset-bottom))}
+textarea{display:block;width:100%;min-height:90px;margin-top:4px;padding:10px 14px;font:inherit;color:inherit;border:1px solid var(--l);border-radius:14px}
+.obs{white-space:pre-wrap;background:var(--g);border-radius:12px;padding:8px 12px;margin-top:8px}
+/* padrão do app base */
+header{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:0;border-bottom:1px solid var(--l);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header h1{font-size:1.1rem}
+header p{font-size:.85rem}
+#foto{flex:none;width:56px;height:56px;padding:0;overflow:hidden;font-size:.7rem;background:var(--g);color:var(--gf)}
+#foto img{width:100%;height:100%;object-fit:contain}
+body{padding-bottom:140px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav{padding:2px 8px calc(2px + env(safe-area-inset-bottom));gap:0}
+nav button{flex-direction:column;gap:1px;min-height:44px;padding:4px;background:none;border-radius:8px;font-size:.7rem;color:var(--m)}
+nav .on{background:none;color:var(--gf)}
+#novo{position:fixed;right:max(16px,calc(50vw - 304px));bottom:calc(62px + env(safe-area-inset-bottom));width:auto;height:auto;box-shadow:none}
+#novo summary{list-style:none;cursor:pointer;width:48px;height:48px;margin-left:auto;border-radius:50%;display:grid;place-content:center;background:var(--a);color:#fff;font-size:28px;line-height:1;box-shadow:0 4px 14px #0003;transition:.2s}
+#novo summary::-webkit-details-marker{display:none}
+#novo[open] summary{width:60px;height:60px;rotate:45deg}
+#novo div{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;gap:8px;width:210px}
+#novo div button{background:#fff;box-shadow:0 4px 14px #0002}
+#novo{font-size:1rem}
+#novo div button{font-size:.95rem;min-height:46px}
+.acoes button,.acoes a{font-size:.85rem;min-height:38px;padding:6px 12px}
+/* cores da logo */
+:root{--bg:#faf7fa;--f:#35202f;--m:#74596c;--a:#7a2e62;--s:#f1e6ef;--l:#e3d3df;--g:#f6ecd6;--gf:#6f4e0c}
+header{background:#f1e6ef}
+#foto{background:#f1e6ef;border:1px solid var(--l)}
+#foto img{object-fit:cover}
+.card{border-left-color:#b08a3e}
+#nome{cursor:pointer}
+</style>
+</head>
+<body>
+<header><button type="button" id="foto" aria-label="Escolher a logo"><img src="icon-192.png" alt="Logo do salão"></button><input type="file" id="logo" accept="image/*" hidden><div><h1 id="nome" title="Toque para mudar o nome">Meu Salão</h1><p id="resumo"></p></div></header>
+<main id="v"></main>
+<footer id="rodape"><button id="exportar">Exportar backup</button><button id="importar">Restaurar backup</button><input type="file" id="arq" accept=".json" hidden></footer>
+<nav><button data-aba="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agenda</button><button data-aba="cl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6M17 14c2.5.5 4 2.5 4 6"/></svg>Clientes</button><button data-aba="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Backup</button></nav>
+<details id="novo"><summary aria-label="Adicionar">+</summary><div><button type="button" id="nAg">Novo agendamento</button><button type="button" id="nCl">Nova cliente</button></div></details>
+<script>
+const CHAVE='salaoAgenda',$=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// aceita também o formato anterior (só a lista de agendamentos)
+function converter(x){
+ if(Array.isArray(x)){
+  const cl=[],ag=x.map(a=>{let c=cl.find(c=>c.n===a.n&&c.t===(a.t||''));if(!c)cl.push(c={id:uid(),n:a.n,t:a.t||'',o:''});return{...a,c:c.id}});
+  x={cl,ag};
+ }
+ if(!x||!Array.isArray(x.cl)||!Array.isArray(x.ag)||!x.cl.every(c=>c&&c.id&&c.n)||!x.ag.every(a=>a&&a.id&&a.c&&a.d&&a.h))throw 0;
+ return x;
+}
+let db={cl:[],ag:[]},travado=false,aba='ag';
+try{const t=localStorage.getItem(CHAVE);if(t)db=converter(JSON.parse(t))}catch(e){travado=true}
+function salvar(novo){
+ if(travado){alert('Não foi possível ler os dados salvos. Restaure um backup.');return false}
+ try{localStorage.setItem(CHAVE,JSON.stringify(novo));db=novo;return true}
+ catch(e){alert('Não foi possível salvar neste aparelho.');return false}
+}
+function hoje(){const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+const cliente=id=>db.cl.find(c=>c.id===id)||{n:'Cliente removida',t:''};
+const data=(d,o)=>new Date(d+'T12:00').toLocaleDateString('pt-BR',o);
+const ordem=(a,b)=>(a.d+a.h).localeCompare(b.d+b.h);
+const ligar=t=>{const n=String(t||'').replace(/\D/g,'');return n?`<a href="tel:${n}">Ligar</a>`:''};
+const bt=(t,a,id,c='')=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+const vazio=t=>`<p style="text-align:center;color:var(--m);margin-top:40px">✂️<br>${t}</p>`;
+function cartao(a,hist){
+ return `<div class="card${a.ok&&!hist?' ok':''}"><b>${hist?data(a.d)+' · ':''}${esc(a.h)}${hist?'':' · '+esc(cliente(a.c).n)}</b><small>${esc([a.s,a.pr,a.du&&a.du+' min',reais(a.vl)].filter(Boolean).join(', '))}${a.ok?' · realizado':''}</small>${pago(a.pg||cliente(a.c).pg)}${a.ev?`<div class="obs">${esc(a.ev)}</div>`:''}<div class="acoes">${bt(a.ok?'Reabrir':'Concluir','ok',a.id)}${bt('Editar / anotar','editar',a.id)}${bt('Excluir','excluir',a.id)}${a.ok?'':whats(a)}${hist?'':bt('Histórico','hist',a.c)+ligar(cliente(a.c).t)}</div></div>`;
+}
+const detalhes=c=>`${pago(c.pg)}${c.tp?`<div class="obs">${esc(c.tp)}</div>`:''}${c.lt||c.ld?`<small>🔔 ${c.ld?data(c.ld)+' · ':''}${esc(c.lt||'Lembrete')}</small>`:''}`;
+function whats(a){
+ const c=cliente(a.c);let n=String(c.t||'').replace(/\D/g,'');if(!n)return '';
+ if(n.length<=11)n='55'+n;
+ const m=`Olá, ${c.n}! Lembrete do seu horário de ${a.s} no ${db.nome||'salão'} em ${data(a.d)} às ${a.h}${a.pr?' com '+a.pr:''}. Podemos confirmar?`;
+ return `<a href="https://wa.me/${n}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Lembrar no WhatsApp</a>`;
+}
+const PAG=['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Pacote'];
+const opcoes=(v,v0)=>`<option value="">${v0}</option>`+PAG.map(p=>`<option${p===v?' selected':''}>${p}</option>`).join('');
+const pago=p=>p?`<small>💳 ${esc(p)}</small>`:'';
+let atual=null,prof='';
+const SERV={'Corte':45,'Escova':45,'Coloração':120,'Luzes / mechas':180,'Hidratação':60,'Progressiva':150,'Manicure':40,'Pedicure':40,'Design de sobrancelhas':30,'Depilação':45,'Maquiagem':60,'Penteado':60};
+const min=h=>+h.slice(0,2)*60+ +h.slice(3,5);
+const profs=()=>[...new Set(db.ag.map(a=>a.pr).filter(Boolean))].sort();
+const reais=v=>v?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
+function mostrar(h,form){
+ $('#v').innerHTML=h;$('#novo').hidden=!!form||aba==='bk';$('#rodape').hidden=!!form||aba!=='bk';
+ if(String(db.foto||'').startsWith('data:image/'))$('#foto').innerHTML=`<img src="${esc(db.foto)}" alt="Logo">`;
+ $('#nome').textContent=db.nome||'Meu Salão';
+ const n=db.ag.filter(a=>a.d===hoje()&&!a.ok).length;
+ $('#resumo').textContent=n?`${n} atendimento(s) pendente(s) hoje`:'Nenhum atendimento pendente hoje';
+ document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===aba));
+}
+function ver(){
+ let h='';
+ if(aba==='bk'){h=vazio('Exporte um backup com frequência e guarde em local protegido.')}
+ else if(atual){
+  const c=cliente(atual),l=db.ag.filter(a=>a.c===atual).sort(ordem).reverse();
+  h=`<div class="acoes">${bt('← Clientes','voltar','')}</div><h2>Histórico de ${esc(c.n)}</h2><div class="card"><b>${esc(c.n)}</b><small>${esc(c.t)}</small>${detalhes(c)}${c.o?`<div class="obs">${esc(c.o)}</div>`:''}<small>${l.filter(a=>a.ok).length} atendimento(s) realizado(s)</small><div class="acoes">${bt('Agendar','agendar',c.id,'p')}${bt('Editar cliente','edCl',c.id)}${ligar(c.t)}</div></div>`;
+  h+=l.map(a=>cartao(a,true)).join('')||vazio('Ainda não há atendimentos.');
+ }else if(aba==='cl'){
+  h=[...db.cl].sort((a,b)=>a.n.localeCompare(b.n,'pt-BR')).map(c=>`<div class="card"><b>${esc(c.n)}</b><small>${esc(c.t)}</small>${detalhes(c)}<div class="acoes">${bt('Histórico','hist',c.id)}${bt('Agendar','agendar',c.id)}${bt('Editar','edCl',c.id)}${ligar(c.t)}</div></div>`).join('')||vazio('Nenhuma cliente ainda. Toque em + para cadastrar.');
+ }else{
+  let dia='';
+  [...db.ag].filter(a=>!prof||a.pr===prof).sort(ordem).forEach(a=>{if(a.d!==dia){dia=a.d;h+=`<h2>${data(dia,{weekday:'long',day:'2-digit',month:'long'})}</h2>`}h+=cartao(a)});
+  const lem=db.cl.filter(c=>c.ld&&c.ld<=hoje()).map(c=>`<div class="card"><b>🔔 ${esc(c.n)}</b><small>${data(c.ld)} · ${esc(c.lt||'Lembrete')}</small><div class="acoes">${bt('Feito','feito',c.id)}${bt('Agendar','agendar',c.id)}${ligar(c.t)}</div></div>`).join('');
+  if(lem)h='<h2>Lembretes</h2>'+lem+h;
+  if(profs().length)h=`<label>Profissional<select id="fp"><option value="">Todos</option>${profs().map(p=>`<option${p===prof?' selected':''}>${esc(p)}</option>`).join('')}</select></label>`+h;
+  h=h||vazio('Sua agenda está livre.<br>Toque em + para agendar.');
+ }
+ mostrar(h);
+}
+function formCliente(c={}){
+ mostrar(`<h2>${c.id?'Editar':'Nova'} cliente</h2><form class="card"><label>Nome<input name="n" required value="${esc(c.n)}"></label><label>Telefone<input name="t" type="tel" value="${esc(c.t)}"></label><label>Preferências e fórmulas<textarea name="tp" placeholder="Ex.: tom da coloração, alergias, formato das unhas">${esc(c.tp)}</textarea></label><label>Tipo de pagamento<select name="pg">${opcoes(c.pg,'Não informado')}</select></label><label>Lembrete<input name="lt" placeholder="Ex.: ligar para marcar retorno" value="${esc(c.lt)}"></label><label>Data do lembrete<input name="ld" type="date" value="${esc(c.ld)}"></label><label>Observações<textarea name="o">${esc(c.o)}</textarea></label><div class="acoes"><button class="p">Salvar</button>${bt('Voltar','fechar','')}</div></form>`,true);
+ $('#v form').onsubmit=e=>{
+  e.preventDefault();
+  const x={...c,...Object.fromEntries(new FormData(e.target)),id:c.id||uid()};
+  x.n=x.n.trim();if(!x.n)return alert('Informe o nome.');
+  if(salvar({...db,cl:[...db.cl.filter(o=>o.id!==x.id),x]}))ver();
+ };
+}
+function formAgenda(a={d:hoje(),c:atual}){
+ if(!db.cl.length){alert('Cadastre a cliente primeiro.');return formCliente()}
+ const tipos=Object.keys(SERV);
+ if(a.s&&!tipos.includes(a.s))tipos.push(a.s);
+ mostrar(`<h2>${a.id?'Editar':'Novo'} agendamento</h2><form class="card">
+ <label>Cliente<select name="c" required><option value="">Escolha</option>${db.cl.map(c=>`<option value="${esc(c.id)}"${c.id===a.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
+ <label>Serviço<select name="s">${tipos.map(t=>`<option${t===a.s?' selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Profissional<input name="pr" list="lp" value="${esc(a.pr)}" placeholder="Quem vai atender"><datalist id="lp">${profs().map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
+ <label>Data<input name="d" type="date" required value="${esc(a.d)}"></label>
+ <label>Horário<input name="h" type="time" required value="${esc(a.h)}"></label>
+ <label>Duração (minutos)<input name="du" type="number" min="5" step="5" required value="${esc(a.du||SERV[a.s||tipos[0]]||60)}"></label>
+ <label>Valor (R$)<input name="vl" type="number" min="0" step="0.01" value="${esc(a.vl)}"></label>
+ <label>Pagamento<select name="pg">${opcoes(a.pg,'O mesmo do cadastro')}</select></label>
+ <label>Anotações do atendimento<textarea name="ev">${esc(a.ev)}</textarea></label>
+ <div class="acoes"><button class="p">Salvar</button>${bt('Voltar','fechar','')}</div></form>`,true);
+ $('#v [name=s]').onchange=e=>{$('#v [name=du]').value=SERV[e.target.value]||60};
+ $('#v form').onsubmit=e=>{
+  e.preventDefault();
+  const x={...a,...Object.fromEntries(new FormData(e.target)),id:a.id||uid()};
+  x.pg=x.pg||cliente(x.c).pg||'';
+  x.pr=x.pr.trim();
+  if(db.ag.some(o=>o.id!==x.id&&!o.ok&&o.d===x.d&&(!o.pr||!x.pr||o.pr===x.pr)&&min(x.h)<min(o.h)+ +(o.du||60)&&min(o.h)<min(x.h)+ +x.du)&&!confirm('Já existe atendimento nesse horário. Salvar mesmo assim?'))return;
+  if(salvar({...db,ag:[...db.ag.filter(o=>o.id!==x.id),x]}))ver();
+ };
+}
+$('#v').onchange=e=>{if(e.target.id==='fp'){prof=e.target.value;ver()}};
+$('#nome').onclick=()=>{const n=prompt('Nome do salão',db.nome||'');if(n&&n.trim()&&salvar({...db,nome:n.trim()}))ver()};
+$('#nAg').onclick=()=>formAgenda();
+$('#nCl').onclick=()=>formCliente();
+document.addEventListener('click',e=>{if(!e.target.closest('#novo summary'))$('#novo').open=false});
+$('#foto').onclick=()=>$('#logo').click();
+$('#logo').onchange=async e=>{
+ try{const i=await createImageBitmap(e.target.files[0]),c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);if(salvar({...db,foto:c.toDataURL('image/png')}))ver()}catch(x){alert('Não foi possível abrir a imagem.')}
+ e.target.value='';
+};
+$('#v').onclick=e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ e.preventDefault();
+ const k=b.dataset.a,id=b.dataset.id,a=db.ag.find(o=>o.id===id);
+ if(k==='fechar')ver();
+ else if(k==='voltar'){atual=null;aba='cl';ver()}
+ else if(k==='hist'){atual=id;aba='cl';ver();scrollTo(0,0)}
+ else if(k==='feito'){if(salvar({...db,cl:db.cl.map(c=>c.id===id?{...c,lt:'',ld:''}:c)}))ver()}
+ else if(k==='agendar')formAgenda({d:hoje(),c:id});
+ else if(k==='edCl')formCliente(db.cl.find(c=>c.id===id));
+ else if(k==='editar')formAgenda(a);
+ else if(k==='excluir'){if(confirm('Excluir este atendimento?')&&salvar({...db,ag:db.ag.filter(o=>o.id!==id)}))ver()}
+ else if(salvar({...db,ag:db.ag.map(o=>o.id===id?{...o,ok:!o.ok}:o)}))ver();
+};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-aba]');if(b){aba=b.dataset.aba;atual=null;ver()}};
+$('#exportar').onclick=()=>{
+ const l=document.createElement('a');
+ l.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));
+ l.download='backup-salao-'+hoje()+'.json';l.click();
+};
+$('#importar').onclick=()=>$('#arq').click();
+$('#arq').onchange=async e=>{
+ try{
+  const x=converter(JSON.parse(await e.target.files[0].text()));
+  if(confirm('Substituir os dados atuais por este backup?')){travado=false;atual=null;if(salvar(x))ver()}
+ }catch(err){alert('Arquivo de backup inválido.')}
+ e.target.value='';
+};
+ver();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
